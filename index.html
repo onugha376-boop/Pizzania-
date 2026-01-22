@@ -1,0 +1,367 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="utf-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1" />
+  <title>Slice & Spice — Pizza Ordering</title>
+
+  <!-- Bootstrap CSS -->
+  <link href="https://cdn.jsdelivr.net/npm/bootstrap@5.3.2/dist/css/bootstrap.min.css" rel="stylesheet" />
+
+  <!-- Font Awesome -->
+  <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.5.0/css/all.min.css" />
+
+  <!-- Google Fonts -->
+  <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;600;700&family=Playfair+Display:wght@600;700&display=swap" rel="stylesheet">
+
+  <!-- Custom CSS -->
+  <link rel="stylesheet" href="styles.css" />
+</head>
+<body>
+  <!-- Navbar -->
+  <nav id="mainNav" class="navbar navbar-expand-lg navbar-dark fixed-top glassy-nav">
+    <div class="container">
+      <a class="navbar-brand d-flex align-items-center" href="#hero">
+        <img id="logo" src="https://images.unsplash.com/photo-1542831371-29b0f74f9713?q=80&w=200&auto=format&fit=crop" alt="Slice & Spice logo" class="me-2 rounded-circle" />
+        <span class="fw-bold brand-title">Slice & Spice</span>
+      </a>
+
+      <button class="navbar-toggler" type="button" data-bs-toggle="collapse" data-bs-target="#navContent">
+        <span class="navbar-toggler-icon"></span>
+      </button>
+
+      <div id="navContent" class="collapse navbar-collapse">
+        <ul class="navbar-nav ms-auto mb-2 mb-lg-0 align-items-lg-center">
+          <li class="nav-item"><a class="nav-link" href="#hero">Home</a></li>
+          <li class="nav-item"><a class="nav-link" href="#featured">Menu</a></li>
+          <li class="nav-item"><a class="nav-link" href="#explore">Explore</a></li>
+          <li class="nav-item"><a class="nav-link" href="#testimonials">Testimonials</a></li>
+          <li class="nav-item"><a class="nav-link" href="#contact">Contact</a></li>
+
+          <li class="nav-item dropdown ms-lg-3">
+            <a class="nav-link dropdown-toggle" href="#" id="accountDropdown" role="button" data-bs-toggle="dropdown">
+              <i class="fa-solid fa-user"></i> <span id="navUserLabel">Account</span>
+            </a>
+            <ul class="dropdown-menu dropdown-menu-end">
+              <li><button class="dropdown-item" data-bs-toggle="modal" data-bs-target="#authModal"><i class="fa-solid fa-right-to-bracket me-2"></i>Sign up / Login</button></li>
+              <li><button class="dropdown-item" data-bs-toggle="modal" data-bs-target="#profileModal"><i class="fa-solid fa-id-card me-2"></i>Profile</button></li>
+              <li><button id="logoutBtn" class="dropdown-item"><i class="fa-solid fa-arrow-right-from-bracket me-2"></i>Logout</button></li>
+              <li><button class="dropdown-item" data-bs-toggle="offcanvas" data-bs-target="#favoritesCanvas"><i class="fa-solid fa-heart me-2 text-danger"></i>Favorites</button></li>
+              <li><button class="dropdown-item" data-bs-toggle="offcanvas" data-bs-target="#historyCanvas"><i class="fa-solid fa-clock-rotate-left me-2"></i>Order history</button></li>
+            </ul>
+          </li>
+
+          <li class="nav-item ms-lg-3">
+            <button class="btn btn-warning btn-sm rounded-pill" data-bs-toggle="offcanvas" data-bs-target="#cartCanvas">
+              <i class="fa-solid fa-cart-shopping me-1"></i>
+              Cart <span id="cartCountBadge" class="badge bg-dark text-warning ms-1">0</span>
+            </button>
+          </li>
+        </ul>
+      </div>
+    </div>
+  </nav>
+
+  <!-- Hero -->
+  <header id="hero" class="vh-100 d-flex align-items-center justify-content-center text-center text-light hero-section">
+    <div class="container">
+      <h1 class="display-3 fw-bold fade-in-up">Irresistible pizzas, crafted for joy</h1>
+      <p class="lead fade-in-up delay-1">Fresh ingredients, bold flavors, and a dash of magic—delivered hot.</p>
+      <a href="#featured" class="btn btn-warning btn-lg mt-3 fade-in-up delay-2">Explore Menu</a>
+    </div>
+    <div class="floating-shape shape-1" aria-hidden="true"></div>
+    <div class="floating-shape shape-2" aria-hidden="true"></div>
+    <div class="floating-shape shape-3" aria-hidden="true"></div>
+  </header>
+
+  <!-- About -->
+  <section id="about" class="py-5 bg-light">
+    <div class="container text-center">
+      <h2 class="fw-bold mb-4 section-title">About Us</h2>
+      <p class="lead text-dark">At Slice & Spice, we blend tradition with creativity. Our dough rests for 48 hours, our sauces simmer slow, and our toppings are hand‑picked for peak freshness.</p>
+      <div class="row mt-4 g-4">
+        <div class="col-md-4">
+          <div class="info-card p-4">
+            <i class="fa-solid fa-fire-burner fa-2x text-warning mb-2"></i>
+            <h6 class="fw-bold">Wood-Fired Goodness</h6>
+            <p class="mb-0">That perfect char and smoky aroma—every time.</p>
+          </div>
+        </div>
+        <div class="col-md-4">
+          <div class="info-card p-4">
+            <i class="fa-solid fa-leaf fa-2x text-success mb-2"></i>
+            <h6 class="fw-bold">Fresh Ingredients</h6>
+            <p class="mb-0">Local produce, premium cheeses, and quality meats.</p>
+          </div>
+        </div>
+        <div class="col-md-4">
+          <div class="info-card p-4">
+            <i class="fa-solid fa-heart fa-2x text-danger mb-2"></i>
+            <h6 class="fw-bold">Made With Love</h6>
+            <p class="mb-0">We obsess over the details so you can savor the moment.</p>
+          </div>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- Featured -->
+  <section id="featured" class="py-5">
+    <div class="container">
+      <div class="d-flex align-items-center justify-content-between mb-3">
+        <h2 class="fw-bold section-title mb-0">Featured Pizzas</h2>
+        <div class="d-flex gap-2">
+          <button class="btn btn-outline-dark btn-sm filter-btn" data-filter="all">All</button>
+          <button class="btn btn-outline-dark btn-sm filter-btn" data-filter="classic">Classic</button>
+          <button class="btn btn-outline-dark btn-sm filter-btn" data-filter="premium">Premium</button>
+          <button class="btn btn-outline-dark btn-sm filter-btn" data-filter="vegan">Vegan</button>
+        </div>
+      </div>
+      <p class="text-muted mb-4">Handpicked favorites—tap a card for recipe and details.</p>
+      <div class="row g-4" id="featuredMenu"></div>
+    </div>
+  </section>
+
+  <!-- Explore -->
+  <section id="explore" class="py-5 bg-light">
+    <div class="container">
+      <div class="d-flex align-items-center justify-content-between mb-3">
+        <h2 class="fw-bold section-title mb-0">All Pizzas</h2>
+        <div class="d-flex gap-2 align-items-center">
+          <div class="input-group input-group-sm" style="max-width:420px;">
+            <span class="input-group-text bg-white border-end-0"><i class="fa-solid fa-magnifying-glass"></i></span>
+            <input id="searchInput" class="form-control form-control-sm border-start-0" placeholder="Search pizzas or category..." />
+          </div>
+          <button id="clearSearchBtn" class="btn btn-outline-dark btn-sm">Clear</button>
+        </div>
+      </div>
+      <p class="text-muted mb-4">Browse our full catalog—over 30 pizzas loaded dynamically.</p>
+      <div class="row g-4" id="allMenu"></div>
+    </div>
+  </section>
+
+  <!-- Services -->
+  <section id="services" class="py-5">
+    <div class="container text-center">
+      <h2 class="fw-bold mb-4 section-title">Our Services</h2>
+      <div class="row">
+        <div class="col-md-4">
+          <i class="fa-solid fa-truck fa-3x text-warning mb-3"></i>
+          <h5>Fast Delivery</h5>
+          <p>Hot and fresh pizzas delivered to your doorstep in record time.</p>
+        </div>
+        <div class="col-md-4">
+          <i class="fa-solid fa-utensils fa-3x text-warning mb-3"></i>
+          <h5>Quality Ingredients</h5>
+          <p>We use only the freshest vegetables, meats, and cheeses.</p>
+        </div>
+        <div class="col-md-4">
+          <i class="fa-solid fa-pizza-slice fa-3x text-warning mb-3"></i>
+          <h5>Variety of Flavors</h5>
+          <p>From classic Margherita to exotic fusion pizzas, we’ve got it all.</p>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- Testimonials -->
+  <section id="testimonials" class="py-5 bg-light">
+    <div class="container text-center">
+      <h2 class="fw-bold mb-4 section-title">What Our Customers Say</h2>
+      <div id="testimonialCarousel" class="carousel slide" data-bs-ride="carousel" data-bs-interval="3500">
+        <div class="carousel-inner" id="testimonialInner"></div>
+        <button class="carousel-control-prev" type="button" data-bs-target="#testimonialCarousel" data-bs-slide="prev">
+          <span class="carousel-control-prev-icon" aria-hidden="true"></span>
+          <span class="visually-hidden">Previous</span>
+        </button>
+        <button class="carousel-control-next" type="button" data-bs-target="#testimonialCarousel" data-bs-slide="next">
+          <span class="carousel-control-next-icon" aria-hidden="true"></span>
+          <span class="visually-hidden">Next</span>
+        </button>
+      </div>
+    </div>
+  </section>
+
+  <!-- Contact -->
+  <section id="contact" class="py-5 bg-light">
+    <div class="container">
+      <h2 class="fw-bold text-center mb-4 section-title">Contact Us</h2>
+      <form class="row g-3" id="contactForm">
+        <div class="col-md-6">
+          <label class="form-label visually-hidden">Your Name</label>
+          <input type="text" class="form-control" placeholder="Your Name" required />
+        </div>
+        <div class="col-md-6">
+          <label class="form-label visually-hidden">Your Email</label>
+          <input type="email" class="form-control" placeholder="Your Email" required />
+        </div>
+        <div class="col-12">
+          <label class="form-label visually-hidden">Message</label>
+          <textarea class="form-control" rows="4" placeholder="Message" required></textarea>
+        </div>
+        <div class="col-12 text-center">
+          <button type="submit" class="btn btn-warning rounded-pill">Send Message</button>
+        </div>
+      </form>
+    </div>
+  </section>
+
+  <!-- Footer -->
+  <footer class="bg-dark text-light py-4 text-center">
+    <p>&copy; 2026 Slice & Spice. All rights reserved.</p>
+  </footer>
+
+  <!-- Auth Modal -->
+  <div class="modal fade" id="authModal" tabindex="-1" aria-hidden="true">
+    <div class="modal-dialog">
+      <div class="modal-content">
+        <div class="modal-header"><h5 class="modal-title">Sign Up / Login</h5>
+          <button type="button" class="btn-close" data-bs-dismiss="modal"></button>
+        </div>
+        <div class="modal-body">
+          <form id="authForm">
+            <label class="form-label">Username</label>
+            <input type="text" id="username" class="form-control mb-3" placeholder="Username" required />
+            <label class="form-label">Password</label>
+            <input type="password" id="password" class="form-control mb-3" placeholder="Password" required />
+            <button type="submit" class="btn btn-warning w-100 rounded-pill">Submit</button>
+            <p class="small text-muted mt-2">Persistent login uses localStorage for this demo.</p>
+          </form>
+        </div>
+      </div>
+    </div>
+  </div>
+
+  <!-- Profile Modal -->
+  <div class="modal fade" id="profileModal" tabindex="-1" aria-hidden="true">
+    <div class="modal-dialog">
+      <div class="modal-content">
+        <div class="modal-header"><h5 class="modal-title">Profile</h5>
+          <button type="button" class="btn-close" data-bs-dismiss="modal"></button>
+        </div>
+        <div class="modal-body">
+          <form id="profileForm">
+            <label class="form-label">Username</label>
+            <input type="text" id="profileUsername" class="form-control mb-3" placeholder="Username" required />
+            <label class="form-label">Password (optional)</label>
+            <input type="password" id="profilePassword" class="form-control mb-3" placeholder="Password" />
+            <button type="submit" class="btn btn-warning w-100 rounded-pill">Save</button>
+          </form>
+        </div>
+      </div>
+    </div>
+  </div>
+
+  <!-- Pizza Detail Modal -->
+  <div class="modal fade" id="pizzaDetailModal" tabindex="-1" aria-hidden="true">
+    <div class="modal-dialog modal-lg modal-dialog-scrollable">
+      <div class="modal-content">
+        <div class="modal-header">
+          <h5 id="pizzaDetailTitle" class="modal-title">Pizza Detail</h5>
+          <button type="button" class="btn-close" data-bs-dismiss="modal"></button>
+        </div>
+        <div class="modal-body">
+          <img id="pizzaDetailImg" class="img-fluid rounded mb-3" alt="Pizza image" />
+          <p id="pizzaDetailDesc" class="mb-3 text-dark"></p>
+          <h6 class="fw-bold">Recipe</h6>
+          <ul id="pizzaDetailRecipe" class="list-group list-group-flush mb-3"></ul>
+
+          <!-- Size selector -->
+          <div class="mb-3">
+            <label for="pizzaSizeSelect" class="form-label fw-bold">Choose Size</label>
+            <select id="pizzaSizeSelect" class="form-select"></select>
+          </div>
+
+          <div class="d-flex gap-2">
+            <button id="detailAddToCartBtn" class="btn btn-warning rounded-pill"><i class="fa-solid fa-cart-plus me-2"></i>Add to Cart</button>
+            <button id="detailFavBtn" class="btn btn-outline-danger rounded-pill"><i class="fa-solid fa-heart me-2"></i>Add to Favorites</button>
+          </div>
+        </div>
+      </div>
+    </div>
+  </div>
+
+  <!-- Cart Offcanvas -->
+  <div class="offcanvas offcanvas-end" tabindex="-1" id="cartCanvas">
+    <div class="offcanvas-header">
+      <h5 class="offcanvas-title"><i class="fa-solid fa-cart-shopping me-2"></i>Your Cart</h5>
+      <button type="button" class="btn-close" data-bs-dismiss="offcanvas"></button>
+    </div>
+    <div class="offcanvas-body">
+      <div id="cartList" class="list-group mb-3"></div>
+      <div class="d-flex justify-content-between align-items-center mb-3">
+        <strong>Total:</strong>
+        <strong id="cartTotal">$0.00</strong>
+      </div>
+      <button id="checkoutBtn" class="btn btn-warning w-100 rounded-pill"><i class="fa-solid fa-credit-card me-2"></i>Checkout</button>
+    </div>
+  </div>
+
+  <!-- Checkout Modal -->
+  <div class="modal fade" id="checkoutModal" tabindex="-1" aria-hidden="true">
+    <div class="modal-dialog modal-lg">
+      <div class="modal-content">
+        <div class="modal-header"><h5 class="modal-title">Order Summary</h5>
+          <button type="button" class="btn-close" data-bs-dismiss="modal"></button>
+        </div>
+        <div class="modal-body">
+          <div id="checkoutSummary" class="mb-3"></div>
+          <form id="checkoutForm">
+            <div class="row g-3">
+              <div class="col-md-6">
+                <label class="form-label">Customer</label>
+                <input type="text" id="checkoutCustomer" class="form-control" required />
+              </div>
+              <div class="col-md-6">
+                <label class="form-label">Delivery Notes</label>
+                <input type="text" id="checkoutNotes" class="form-control" placeholder="Gate code, call on arrival, etc." />
+              </div>
+              <div class="col-md-6">
+                <label class="form-label">Payment Method</label>
+                <select id="checkoutPayment" class="form-select">
+                  <option>Cash on Delivery</option>
+                  <option>Card</option>
+                  <option>Transfer</option>
+                </select>
+              </div>
+            </div>
+            <button type="submit" class="btn btn-warning w-100 mt-3 rounded-pill"><i class="fa-solid fa-check me-2"></i>Place Order</button>
+            <p class="small text-muted mt-2">You must be logged in to place an order.</p>
+          </form>
+        </div>
+      </div>
+    </div>
+  </div>
+
+  <!-- Favorites Offcanvas -->
+  <div class="offcanvas offcanvas-end" tabindex="-1" id="favoritesCanvas">
+    <div class="offcanvas-header">
+      <h5 class="offcanvas-title"><i class="fa-solid fa-heart text-danger me-2"></i>Your Favorites</h5>
+      <button type="button" class="btn-close" data-bs-dismiss="offcanvas"></button>
+    </div>
+    <div class="offcanvas-body">
+      <div id="favoritesList" class="list-group"></div>
+    </div>
+  </div>
+
+  <!-- History Offcanvas -->
+  <div class="offcanvas offcanvas-end" tabindex="-1" id="historyCanvas">
+    <div class="offcanvas-header">
+      <h5 class="offcanvas-title"><i class="fa-solid fa-clock-rotate-left me-2"></i>Order History</h5>
+      <button type="button" class="btn-close" data-bs-dismiss="offcanvas"></button>
+    </div>
+    <div class="offcanvas-body">
+      <div id="historyList" class="list-group"></div>
+    </div>
+  </div>
+
+  <!-- Hover sound (preload) -->
+  <audio id="hoverSound" src="https://cdn.pixabay.com/download/audio/2022/03/15/audio_3b2a0f2a3a.mp3?filename=click-124467.mp3" preload="auto"></audio>
+
+  <!-- Bootstrap JS -->
+  <script src="https://cdn.jsdelivr.net/npm/bootstrap@5.3.2/dist/js/bootstrap.bundle.min.js"></script>
+
+  <!-- Custom JS -->
+  <script src="script.js"></script>
+</body>
+</html>
